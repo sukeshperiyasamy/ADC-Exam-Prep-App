@@ -2,6 +2,7 @@ import { PrismaClient, Role } from '@prisma/client';
 import argon2 from 'argon2';
 import * as fs from 'fs';
 import * as path from 'path';
+import { seedAdcMockSets } from './seeds/adc-mock-sets';
 
 const db = new PrismaClient();
 
@@ -96,14 +97,14 @@ async function main() {
     where: { slug: 'adc-written-exam-prep-bundle' },
     update: {
       title: 'ADC Written Examination Comprehensive Prep Bundle',
-      description: 'Full access to 180+ authentic Australian Dental Council clinical cluster questions, scenario breakdowns, and timed mock exam simulations.',
+      description: 'Full access to 1,100+ ADC-style clinical scenario questions: the core clinical cluster exam plus 17 full mock exam sets, each with explanations and timed exam simulation.',
       price: 149900,
       published: true
     },
     create: {
       slug: 'adc-written-exam-prep-bundle',
       title: 'ADC Written Examination Comprehensive Prep Bundle',
-      description: 'Full access to 180+ authentic Australian Dental Council clinical cluster questions, scenario breakdowns, and timed mock exam simulations.',
+      description: 'Full access to 1,100+ ADC-style clinical scenario questions: the core clinical cluster exam plus 17 full mock exam sets, each with explanations and timed exam simulation.',
       price: 149900,
       published: true
     }
@@ -154,6 +155,12 @@ async function main() {
     } else {
       console.log(`✓ Questions already seeded (${count} questions present).`);
     }
+  }
+
+  // 7. ADC-style mock exam sets (one exam per questions/*.docx)
+  const mock = await seedAdcMockSets(db);
+  for (const e of mock.exams) {
+    console.log(`✓ ${e.slug}: ${e.questionCount} questions${e.replaced ? ' (loaded)' : ''}`);
   }
 
   console.log('--- ADC Seed Finished Successfully ---');
