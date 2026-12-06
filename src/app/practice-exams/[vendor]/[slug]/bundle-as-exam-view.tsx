@@ -13,6 +13,7 @@ type BundleItem = {
     slug: string;
     code: string;
     title: string;
+    label?: string | null;
     level: string;
     questionCount: number;
     durationMinutes: number;
@@ -152,7 +153,7 @@ export function BundleAsExamView({ bundle, userId }: { bundle: Bundle; userId?: 
                     <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xs font-semibold text-blue-700 dark:bg-blue-950/40 dark:text-blue-300">
                       {i + 1}
                     </span>
-                    <span className="text-slate-700 dark:text-slate-300">Practice Exam {i + 1}</span>
+                    <span className="text-slate-700 dark:text-slate-300">{item.exam.label || `Practice Exam ${i + 1}`}</span>
                   </div>
                   <span className="text-slate-500 dark:text-slate-300">{item.exam.questionCount} questions · {item.exam.durationMinutes} min</span>
                 </li>

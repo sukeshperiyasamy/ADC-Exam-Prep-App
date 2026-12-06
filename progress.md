@@ -374,3 +374,8 @@
 - Verified: production up (200s on /, /login, /api/checkout/methods); Vercel CLI logged out (no auth.json); Neon URLs in .env/.env.local remain credential-masked; no user-provided Phase 0 results or result files present. Production commit identity therefore still unconfirmed (public fingerprints suggest pre-d1d8310).
 - Completed the approval-independent deliverable: cashfree migration SQL review documented in DEPLOYMENT_CHECKLIST.md (additive-only, nullable columns, metadata-only default change, new table not idempotent, forward-only rollback via code promotion, no data modifications).
 - Blocked on: Vercel deployment commit confirmation + Neon Phase 0 query results (migration state, providerStatus, PAID-order baseline, PITR status). No production access was used; no changes beyond documentation.
+
+## 2026-11-05 — FEAT-011: missing mock sets on live site
+- Read-only Prisma query confirms all 17 imported ADC sets published, undeleted and populated in configured Neon (960 questions plus 187 original).
+- Live https://adc-exam-prep-app.vercel.app bundle returns 200 but says 180+ and one full practice exam. Set 3 and Set 20 return 404, including cache-busting requests (Vercel cache MISS).
+- Production runtime does not reflect configured Neon content; Vercel database environment/deployment must be checked. No production settings or data changed. No source changes; build/test reruns not applicable to this diagnosis.

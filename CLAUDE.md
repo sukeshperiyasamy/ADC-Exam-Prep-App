@@ -135,6 +135,8 @@ Single Next.js App Router app — server logic (payment webhooks for PayPal/Stri
 
 ## Deployment
 
+**Production runs on Vercel + Neon** (`https://adc-exam-prep-app.vercel.app`, Neon endpoint `ep-raspy-cake-a1d2189f`, see [DEPLOYMENT_CHECKLIST.md](DEPLOYMENT_CHECKLIST.md)). Vercel auto-deploys on push to `main` using [vercel.json](vercel.json) (`npm run build`), which does **not** run migrations or `prisma/seed.ts` — schema changes and new seed content (e.g. the mock sets in `prisma/seeds/adc-mock-sets.ts`) must be applied to the production Neon database by hand, with user approval. A push alone never changes production data. The Coolify/[Dockerfile](Dockerfile) path below is legacy: that container runs `prisma migrate deploy` + seed on boot, so never point it at an unapproved database.
+
 Coolify-ready via [Dockerfile](Dockerfile) (multi-stage, Next standalone). Container runs `prisma migrate deploy` before `node server.js` on boot. Coolify auto-deploys on push to `main` (~1–2 min); there is no SSH/exec into the container. See [README.md](README.md) for the env var checklist.
 
 Env vars are only for infrastructure: `DATABASE_URL`, `NEXTAUTH_URL`/`NEXTAUTH_SECRET`, `SETTINGS_KEY` (settings encryption — rotating it orphans stored secrets), `APP_URL` (used to build payment redirect/webhook URLs). Payment/email/OAuth credentials are NOT env vars — they're managed in-app under `/admin-dashboard/settings/*`. Keep `NEXT_PUBLIC_TEST_PAYMENTS` unset in production.
