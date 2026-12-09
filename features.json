@@ -323,6 +323,12 @@
         "progress.md"
       ],
       "notes": "Access policy itself was implemented in FEAT-009 (license flag decoupled from visibility); this session re-verified it, added the hierarchy-completeness test, and redesigned the three student study surfaces. eTG remains blocked by its own DRAFT/unlicensed/unreviewed state per the publication workflow — requires user-authorized clinical review, licensing confirmation, and publication before paid students can see it."
+    },
+    {
+      "id": "FEAT-011",
+      "title": "Expose imported ADC mock sets on Vercel production",
+      "status": "blocked",
+      "notes": "2026-11-05 read-only audit: configured Neon contains all 17 imported published sets (960 questions); live Vercel bundle still advertises 180+ and one practice exam; Set 3 and Set 20 return 404 with cache MISS. Verify Vercel production database target and redeploy. No production settings changed. 2026-12-09 update: root cause is that Vercel builds do not run prisma/seed.ts, so the sets only exist in the test Neon DB ep-late-scene-az5h5x1g, not in the live DB (ep-raspy-cake per DEPLOYMENT_CHECKLIST.md). Added scripts/seed-adc-mock-sets.ts (dry run by default) and bundle labels ('Mock Set N'). Remaining: user approval, then run the seed against production, update the live bundle description, merge branch pc-backup-2026-12-06 to main. See HANDOFF.md section A."
     }
   ]
 }
