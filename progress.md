@@ -379,3 +379,8 @@
 - Read-only Prisma query confirms all 17 imported ADC sets published, undeleted and populated in configured Neon (960 questions plus 187 original).
 - Live https://adc-exam-prep-app.vercel.app bundle returns 200 but says 180+ and one full practice exam. Set 3 and Set 20 return 404, including cache-busting requests (Vercel cache MISS).
 - Production runtime does not reflect configured Neon content; Vercel database environment/deployment must be checked. No production settings or data changed. No source changes; build/test reruns not applicable to this diagnosis.
+
+## 2026-12-09 — FEAT-011: handoff (mock sets still not on live production)
+- Cause confirmed: Vercel builds do not run `prisma/seed.ts` or migrations, so the 17 mock sets exist only in the test Neon database `ep-late-scene-az5h5x1g` (18 exams, 1,147 published questions), not in the live one.
+- Added `scripts/seed-adc-mock-sets.ts` (dry run by default, `--yes` to write; touches only the mock sets) and per-exam labels ("Mock Set N") on the bundle page. Typecheck passes; build passed against the test DB; the live site was not changed.
+- Remaining and the exact commands: `HANDOFF.md` section A. Needs user approval before any production write. Neon password for the test DB was exposed in chat and must be rotated.
